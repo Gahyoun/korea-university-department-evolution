@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en" data-krds-mode="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Department lineages · Korean universities</title>
+<link rel="alternate" hreflang="ko" href="alluvial.html">
+<link rel="stylesheet" href="assets/krds/primitives.css">
+<link rel="stylesheet" href="assets/krds/semantic.css">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/viewer.css">
+<link rel="stylesheet" href="assets/alluvial-en.css">
+<script src="assets/site.js" defer></script>
+<script src="assets/plot.js" defer></script>
+<script src="assets/alluvial-en.js" defer></script>
+</head>
+<body>
+<div id="krds-skip-link"><a href="#contents">Skip to content</a></div>
+<header id="krds-header">
+  <div class="inner header-branding">
+    <a class="site-identity" href="index.html" hreflang="ko">Korean universities</a>
+    <div class="header-actions">
+      <label class="screen-mode"><span class="sr-only">Display mode</span>
+        <select id="screen-mode">
+          <option value="light">Light</option>
+          <option value="high-contrast">High contrast</option>
+          <option value="theme">System</option>
+        </select>
+      </label>
+      <a id="korean" href="alluvial.html" lang="ko" hreflang="ko">한국어</a>
+      <button class="btn-navi" type="button" aria-controls="primary-nav" aria-expanded="false" hidden>Menu</button>
+    </div>
+  </div>
+  <nav class="krds-main-menu" id="primary-nav" aria-label="Page navigation">
+    <ul class="inner gnb-menu">
+      <li><a class="gnb-main-trigger" href="#contents">Lineage chart</a></li>
+      <li><a class="gnb-main-trigger" href="#changes">Name changes</a></li>
+      <li><a class="gnb-main-trigger" href="#annual">Annual records</a></li>
+      <li><a class="gnb-main-trigger" href="#sources">Sources &amp; methods</a></li>
+    </ul>
+  </nav>
+</header>
+<main id="contents" class="inner viewer" tabindex="-1">
+  <h1 class="page-title">Department lineages <span>2014–2026</span></h1>
+  <p class="page-lead">Trace how university departments in Korea formed, merged and split. Compare their Korean and English names across years.</p>
+  <div class="filter-panel filters" role="group" aria-label="Filters">
+    <div class="filter-field"><label for="lookup">Find a university</label><input id="lookup" type="search" placeholder="English or Korean" autocomplete="off"></div>
+    <div class="filter-field"><label for="school">University <span id="num"></span></label><select id="school"></select></div>
+    <div class="filter-field"><label for="broad">Field</label><select id="broad">
+      <option value="ALL">All fields</option>
+      <option value="인문사회">Humanities &amp; social sciences</option>
+      <option value="공학">Engineering</option>
+      <option value="자연과학">Natural sciences</option>
+      <option value="예체능">Arts &amp; sports</option>
+      <option value="의학">Medicine</option>
+    </select></div>
+    <div class="filter-field"><label for="q">Find a department</label><input id="q" type="search" placeholder="English or Korean" autocomplete="off"></div>
+  </div>
+  <div id="err" role="alert" hidden></div>
+  <div id="notice" role="status">Loading the university list…</div>
+  <noscript>Enable JavaScript to view the chart and tables.</noscript>
+  <div id="results" hidden>
+    <section class="chart-panel" aria-labelledby="name">
+      <div class="chart-toolbar">
+        <div><h2 id="name"></h2><p id="coverage"></p></div>
+        <div class="zoom-tools" role="group" aria-label="Chart navigation">
+          <label class="sr-only" for="jump">Jump to year</label><select id="jump"></select>
+          <button type="button" data-chart-zoom="out" aria-label="Zoom out">−</button>
+          <button type="button" data-chart-zoom="in" aria-label="Zoom in">+</button>
+          <button type="button" data-chart-zoom="reset">Reset</button>
+        </div>
+      </div>
+      <div id="info">
+        <div class="legend" id="legend" aria-label="Legend"></div>
+        <label class="chk"><input type="checkbox" id="softchk" checked> Show tentative links</label>
+      </div>
+      <div class="chart-help">
+        <p id="chart-help">Drag or scroll to move. Hover to trace a lineage. Select a node to inspect its records. Height counts grouped programs.</p>
+        <p><b>†</b> Label from another year &nbsp; <b>[ ]</b> Field only &nbsp; <b>+</b> More records &nbsp; <b>◆</b> English wording changed</p>
+        <p id="matches" role="status"></p>
+      </div>
+      <div id="wrap" tabindex="0" aria-label="Department lineage chart" aria-describedby="chart-help">
+        <svg id="svg" role="img" aria-label="Flow diagram. Annual records and name changes are also available below."></svg>
+      </div>
+      <div id="selection" hidden>
+        <button type="button" id="close">Clear selection</button><h3 id="selectedName"></h3>
+        <p id="detail"></p><ul id="members"></ul><p id="neighbors"></p>
+      </div>
+    </section>
+    <section id="mergers" hidden><h2>Institutional changes</h2><div id="events"></div></section>
+    <section id="changes" aria-labelledby="changesTitle">
+      <div class="section-bar"><h2 id="changesTitle">Name changes</h2>
+        <label>Compare <select id="changeType">
+          <option value="">All changes</option>
+          <option value="en">English only</option><option value="both">Both languages</option>
+          <option value="ko">Korean only</option><option value="unknown">Korean changed, English unknown</option>
+        </select></label>
+      </div>
+      <p>These wording differences occur on one-to-one links between consecutive years. An English difference can reflect a correction or a translation update. <a href="#sources">How we compare names</a></p>
+      <div id="changeTable"></div>
+    </section>
+    <section id="annual" aria-labelledby="annualTitle">
+      <div class="section-bar"><h2 id="annualTitle">Annual records</h2>
+        <label>Year <select id="year"></select></label>
+        <label>Records <select id="presence">
+          <option value="1">Active</option><option value="0">Inactive</option>
+          <option value="u">Active, outside chart</option><option value="">All records</option>
+        </select></label>
+      </div>
+      <p id="scope"></p>
+      <div id="recordTable"></div>
+    </section>
+  </div>
+  <section id="sources" aria-labelledby="sourcesTitle">
+    <h2 id="sourcesTitle">Sources &amp; methods</h2>
+    <dl>
+      <dt>Annual names</dt>
+      <dd><a href="https://academyinfo.go.kr/index.do?lang=en">AcademyInfo</a> supplies Korean annual records and English query results. We match within the requested year by code or by Korean name and school details. “Consensus” means several candidates share one English label. The university selector uses the latest available English label. Campus qualifiers distinguish duplicate university labels. An asterisk (*) marks an editorial translation. <span id="retrieval"></span></dd>
+      <dt>Historical limits</dt>
+      <dd>Annual queries may return updated English wording, especially for 2014–2022, years outside the English site’s year menu. The results cannot establish when a name came into use. We preserve source spelling, including unusual translations. † marks a label retrieved for another year. Brackets show our translation of the academic field when a department label is unavailable.</dd>
+      <dt>How to read the chart</dt>
+      <dd>Each bar is a department or group of programs in one year. Short chart labels may omit a generic prefix such as “Department of.” For groups, the chart shows one member label. Select the bar to see all members. ↔ indicates a field change. Counts below each year give nodes and programs in the main university band. Links, entries, mergers, splits and exits are inferred. An exit means no successor link was found. For a reported closure or retired code, check the inactive annual records. The same inactive entry can recur across years. A university merger alone does not establish a department merger.</dd>
+      <dt>Name comparisons</dt>
+      <dd>We compare one active record at each end of a continuation or tentative link. Both records must share a school name, campus type, schedule and course type, with no conflicting school codes or locations. English comparisons require labels from both requested years. English-only comparisons exclude conflicting department codes. Case and repeated spaces are ignored. Turning off tentative links also excludes tentative comparisons.</dd>
+      <dt>Coverage</dt>
+      <dd id="totals"></dd>
+    </dl>
+  </section>
+</main>
+<footer id="krds-footer">
+  <div class="inner footer-content">
+    <strong>Korean universities</strong>
+    <ul class="footer-links">
+      <li><a href="index.html" hreflang="ko">Project home (Korean)</a></li>
+      <li><a href="https://github.com/Gahyoun/korea-university-department-evolution">Data &amp; code</a></li>
+      <li><a href="https://github.com/Gahyoun/Gahyoun_workskill/tree/main/frontend">KRDS design resources</a></li>
+    </ul>
+  </div>
+</footer>
+<div id="tip" role="tooltip"></div>
+</body>
+</html>

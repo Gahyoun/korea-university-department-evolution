@@ -44,7 +44,7 @@
   <nav class="krds-breadcrumb-wrap" aria-label="현재 위치">
     <ol class="breadcrumb"><li><a href="index.html">개요</a></li><li aria-current="page">__PAGE_TITLE__</li></ol>
   </nav>
-  <h1 class="page-title">__PAGE_TITLE__</h1>
+  <h1 class="page-title">__PAGE_TITLE____LANGUAGE__</h1>
   <p class="page-lead">__PAGE_SUB__</p>
   <div class="filter-panel" role="group" aria-label="분석 필터">
     <div class="filter-field"><label for="school">대학</label><select id="school"></select></div>
@@ -118,7 +118,7 @@ async function boot(){
   const qp=new URLSearchParams(location.search); let startFile=INDEX.schools[0].file;
   if(qp.get("school")){const m=INDEX.schools.find(s=>s.school.includes(qp.get("school"))); if(m){startFile=m.file;sel.value=m.file;}}
   if([...$("broad").options].some(option=>option.value===qp.get("broad"))){selBroad=qp.get("broad"); $("broad").value=selBroad;}
-  load(startFile);
+__LANGUAGE_INIT__  load(startFile);
 }
 let requestId=0;
 async function fetchData(file){

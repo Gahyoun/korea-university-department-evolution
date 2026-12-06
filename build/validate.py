@@ -49,6 +49,10 @@ def main():
     pick = schools if full else random.sample(schools, min(20, len(schools)))
     for s in pick:
         check_alluvial(s["file"], jload(s["file"]))
+    if full and os.path.isfile(os.path.join(OUT, "alluvial-en.html")):
+        from pathlib import Path
+        from build_english import validate_snapshot
+        validate_snapshot(Path(OUT))
     # namesplit
     nidx = jload("namesplit/_index.json")
     subs = nidx["subs"]

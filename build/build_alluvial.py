@@ -11,14 +11,33 @@ ADIR = os.path.join(OUT, "alluvial")
 
 VIEWS = [
     ("alluvial.html", "msz", "학과 계보",
-     "2014–2026년 대학별 학과의 신설·통합·분리·폐지 흐름입니다. 노드 높이는 학과·학부에 묶인 전공 수입니다."),
+     "2014–2026년 대학별 학과의 신설·통합·분리·폐지 흐름입니다. 노드 높이는 학과·학부에 묶인 전공 수입니다. 계보의 ‘폐지’는 후속 연결이 확인되지 않은 경우로, 실제 폐과 여부는 공시 상태를 확인해야 합니다."),
     ("faculty.html", "ft", "전임교원 계보",
      "2015–2025년 대학별 학과 계보입니다. 노드 높이는 전임교원 수이며, 회색 노드는 교원 수 미상입니다."),
 ]
 
 def render(template, mode, title, sub):
     current = ' aria-current="page"'
+    language = ' <a href="alluvial-en.html" hreflang="en" lang="en" id="english" style="font-size:1.6rem;vertical-align:middle">English →</a>'
+    init = """  const exact=INDEX.schools.find(s=>s.school===qp.get("school"));
+  if(exact)startFile=sel.value=exact.file;
+  $("q").value=qp.get("q")||"";
+  function syncEnglish(){
+    const school=INDEX.schools.find(s=>s.file===sel.value);
+    if(!school)return;
+    const query=new URLSearchParams({school:school.school});
+    if($("broad").value!=="ALL")query.set("broad",$("broad").value);
+    if($("q").value)query.set("q",$("q").value);
+    $("english").href="alluvial-en.html?"+query;
+  }
+  sel.addEventListener("change",syncEnglish);
+  $("broad").addEventListener("change",syncEnglish);
+  $("q").addEventListener("input",syncEnglish);
+  syncEnglish();
+"""
     return (template.replace("__SIZE_MODE__", mode)
+                    .replace("__LANGUAGE__", language if mode == "msz" else "")
+                    .replace("__LANGUAGE_INIT__", init if mode == "msz" else "")
                     .replace("__PAGE_TITLE__", title)
                     .replace("__PAGE_SUB__", sub)
                     .replace("__DEPARTMENT_CURRENT__", current if mode == "msz" else "")

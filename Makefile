@@ -22,6 +22,7 @@ viz: data        ## 3) 뷰어 데이터 산출 (alluvial / namesplit / keywords)
 	mkdir -p out/assets
 	cp -R assets/. out/assets/
 	cp index.html out/
+	$(PY) build/build_english.py out $(if $(ENGLISH_DB),--db "$(ENGLISH_DB)")
 
 manifest:        ## 4) 빌드 매니페스트 (버전/지문)
 	$(PY) build/make_manifest.py
@@ -33,7 +34,7 @@ serve:           ## 로컬 미리보기 (파일 fetch용 정적 서버)
 	cd out && $(PY) -m http.server 8800
 
 clean:
-	rm -rf data/*.json out/alluvial out/namesplit out/assets out/*.html out/manifest.json
+	rm -rf data/*.json out/alluvial out/alluvial-en out/namesplit out/assets out/*.html out/manifest.json
 
 help:            ## 타깃 목록
 	@grep -E '^[a-z]+:.*##' $(MAKEFILE_LIST) | sed 's/:.*## /\t/'
