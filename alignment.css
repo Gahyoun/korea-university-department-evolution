@@ -111,3 +111,6 @@ th:first-child {width:8rem;text-align:left}
 }
 .pair-timeline {padding:.2rem 1.6rem;margin-bottom:1.2rem;font-size:1.6rem}
 .pair-timeline[open] {padding-bottom:1.6rem}
+
+#contents .keyword-pick {margin-block:1.2rem;max-width:42rem}
+#contents .help a, #toPair, #toTrend {text-decoration:underline;text-underline-offset:.2em}

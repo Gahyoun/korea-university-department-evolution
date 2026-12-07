@@ -4,12 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="한국 대학 이공·의약계열 학과의 국문·영문 표기와 학과명 키워드, 연구자 소속 기록의 연도별 전국 집계를 살펴봅니다.">
-<title>이공·의약계열의 학과명과 연구자 소속 · 대학 학과 변천사</title>
+<title>STEMM 연구자 소속 · 대학 학과 변천사</title>
 <link rel="stylesheet" href="assets/krds/primitives.css">
 <link rel="stylesheet" href="assets/krds/semantic.css">
 <link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="alignment.css">
 <script src="assets/site.js" defer></script>
+<script src="assets/department-keywords.js" defer></script>
 <script src="alignment.js" defer></script>
 </head>
 <body>
@@ -39,20 +40,20 @@
       <li><a class="gnb-main-trigger" href="namesplit.html">학과명 분화</a></li>
       <li><a class="gnb-main-trigger" href="keywords.html">키워드 추이</a></li>
       <li><a class="gnb-main-trigger" href="faculty.html">전임교원 계보</a></li>
-      <li><a class="gnb-main-trigger" href="rename-indicators/stemm/">STEMM 학과 개명</a></li>
-      <li><a class="gnb-main-trigger" href="alignment.html" aria-current="page">이공·의약계열</a></li>
+      <li><a class="gnb-main-trigger" href="rename-indicators/all-fields/">학과계명 요인분석</a></li>
+      <li><a class="gnb-main-trigger" href="alignment.html" aria-current="page">STEMM 연구자 소속</a></li>
     </ul>
   </nav>
 </header>
 <main id="contents" tabindex="-1" class="inner">
   <div class="intro">
-    <h1>이공·의약계열의 학과명과 연구자 소속</h1>
-    <p>학과명은 2014–2026년 대학알리미 공시를, 연구자 소속은 2000–2026년 중 관측 가능한 연도의 전국 집계를 보여 줍니다.</p>
+    <h1>STEMM 연구자 소속</h1>
+    <p>논문에 국내 대학의 이공·의약계열 학과 또는 관련 연구조직을 기재한 연구자를 대상으로, 연도별 소속 표기 변화를 살펴봅니다. 소속을 대조하는 데 사용한 국문·영문 학과명도 조회할 수 있습니다.</p>
   </div>
   <div role="tablist" aria-label="분석 선택">
-    <button role="tab" id="t-word" aria-controls="word" aria-selected="true">학과명 키워드</button>
-    <button role="tab" id="t-pair" aria-controls="pair" aria-selected="false" tabindex="-1">한·영 명칭 변화</button>
-    <button role="tab" id="t-move" aria-controls="move" aria-selected="false" tabindex="-1">연구자 소속</button>
+    <button role="tab" id="t-move" aria-controls="move" aria-selected="true">연구자 소속</button>
+    <button role="tab" id="t-word" aria-controls="word" aria-selected="false" tabindex="-1">소속 학과명 키워드</button>
+    <button role="tab" id="t-pair" aria-controls="pair" aria-selected="false" tabindex="-1">한·영 소속명 대조</button>
   </div>
   <noscript>이 화면을 보려면 브라우저에서 자바스크립트를 켜 주세요.</noscript>
   <div id="nameState" class="state"><span role="status">학과명 자료를 읽는 중입니다.</span> <button hidden>다시 불러오기</button></div>
@@ -60,20 +61,16 @@
     <div class="grid">
       <div class="sidebar">
         <h2>학과명에서 찾기</h2>
-        <div class="suggest" role="group" aria-label="키워드 예시">
-          <button data-example="반도체|semiconductor">반도체</button>
-          <button data-example="인공지능|artificial intelligence">인공지능</button>
-          <button data-example="데이터|data">데이터</button>
-          <button data-example="물리|physics">물리</button>
-          <button data-example="통계|statistics">통계</button>
-        </div>
+        <label class="keyword-pick">키워드 추이에서 가져오기<select id="wordKey"><option value="">키워드 선택</option></select></label>
+        <div class="suggest" id="wordExamples" role="group" aria-label="이공·의약 키워드 예시"></div>
         <div class="filters">
           <label>국문 키워드<input id="ko" type="search" value="반도체" maxlength="60" placeholder="예: 융합"></label>
           <label>영문 키워드<input id="en" type="search" value="semiconductor" maxlength="80" placeholder="예: convergence"></label>
           <label>분야<select id="field1" class="field"></select></label>
           <label>포함 기준<select id="scope1" class="scope"></select></label>
         </div>
-        <p>입력한 문자열을 각각 찾습니다. 동의어나 약어는 자동으로 포함하지 않습니다.</p>
+        <p>국문과 영문을 각각 검색합니다. 키워드를 선택하면 대응 영문과 약어를 함께 적용합니다. 학과명 빈도는 이공·의약 학부 공시 범위이며, 해당 표기 0건과 공시 분모 없음(—)을 구분합니다.</p>
+        <p id="wordTerms" class="help"></p><p><a id="toPair" href="alignment.html#pair">이 키워드의 한영 명칭 변화</a> · <a id="toTrend" href="keywords.html">전체 계열 키워드 추이</a></p>
       </div>
       <div class="plotwrap panel">
         <div class="plot-head">
@@ -88,6 +85,8 @@
   <section role="tabpanel" id="pair" aria-labelledby="t-pair" hidden>
     <h2>같은 학교의 인접 연도 표기 비교</h2>
     <p>학과 계보에서 1대1로 연결된 공시의 차이입니다. 영문명은 조회 당시의 표기여서 실제 개명 시점과 다를 수 있습니다.</p>
+    <label class="keyword-pick">키워드 추이에서 가져오기<select id="pairKey"><option value="">직접 검색</option></select></label>
+    <p id="pairTerms" class="help"></p>
     <div class="pairSearch">
       <label>학교명·학과명 검색<input type="search" id="q" placeholder="예: 강원대, Physics"></label>
       <label>변화 유형<select id="kind">
@@ -136,7 +135,7 @@
       <section><h2>한·영 표기와 검색</h2>
         <p>학교·학과 코드 또는 국문 학과명·주야간·과정을 대조했습니다. 학과명은 공시와 같은 연도로 조회한 영문명만 표시합니다. 다른 연도의 영문명으로 빈칸을 채우지 않았습니다.</p>
         <p>영문판의 연도 메뉴는 2023–2026년입니다. 2014–2022년에는 동일 조회 서비스에 연도를 지정해 얻은 응답을 사용했습니다. 과거 연도에도 현재의 표기가 반환될 수 있습니다.</p>
-        <p>키워드는 대소문자·공백·가운뎃점 차이를 무시하고 학과명 어디에든 들어가면 한 행으로 셉니다. 예를 들어 ‘물리’는 ‘물리치료’도 포함합니다. 논문 주제나 연구자 정체성을 측정하는 지표는 아닙니다.</p>
+        <p>물리학, 물리교육, 체육교육, 물리치료를 구분합니다. 물리치료는 physical therapy와 physiotherapy를 함께 찾습니다. 예를 들어 국문 물리교육과 또는 스포츠재활전공의 영문 공시가 Physical Education인 경우 체육교육 건수에서 제외합니다. 명칭 변화 카드에는 원문 표기를 표시합니다. 학과명 키워드의 분모는 이공·의약 학부 편제입니다.</p>
       </section>
       <section><h2>변화 후보의 기준</h2>
         <p id="pairCoverage"></p>

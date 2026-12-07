@@ -93,7 +93,11 @@
  }
 
  const tabs=pick('[role=tab]');
- let current='word',namesLoaded=false,moveStarted=false;
+ const dictionary = window.DepartmentKeywords;
+ const keyword = (new URLSearchParams(location.search).get('keyword') || '').trim().slice(0,80);
+ const requested = location.hash.slice(1);
+ let current = ['word', 'pair','move'].includes(requested) ? requested : (keyword?'word':'move');
+ let namesLoaded=false,namesStarted=false,moveStarted=false;
  function show(name,focus){
    current=name;
    for(const t of tabs){
@@ -104,12 +108,14 @@
    }
    $('nameState').hidden=namesLoaded||name==='move';
    $('methods').hidden=name==='move';
+   if(name!=='move'&&!namesStarted){namesStarted=true;load('nameState','alignment-names.json',names)}
    if(name==='move'&&!moveStarted){moveStarted=true;load('moveState','alignment-mobility.json',mobility)}
  }
+ window.addEventListener('hashchange',()=>{const name=location.hash.slice(1);if(['move','word','pair'].includes(name)) show(name,false)});
  tabs.forEach((t,i)=>{
    t.onclick=()=>show(t.getAttribute('aria-controls'),false);
    t.onkeydown=e=>{
-     const j={ArrowLeft:(i+2)%3,ArrowRight:(i+1)%3,Home:0,End:2}[e.key];
+     const j={ArrowLeft:(i+tabs.length-1)%tabs.length,ArrowRight:(i+1)%tabs.length,Home:0,End:tabs.length-1}[e.key];
      if(Number.isInteger(j)){e.preventDefault();show(tabs[j].getAttribute('aria-controls'),true)}
    }
  });
@@ -123,10 +129,34 @@
    pick('.field').forEach(el=>{el.replaceChildren(new Option('전체 분야',''));fields.forEach((f,i)=>el.add(new Option(f,i)))});
    pick('.scope').forEach(el=>el.replaceChildren(...['공시 대계열','확장','보수적'].map((s,i)=>new Option(s,i))));
    function scope(choice,extra,border){return choice==='1'||(!extra&&(choice==='0'||!border))}
+   const options=[...dictionary.entries].sort((a,b)=>a.ko.localeCompare(b.ko,'ko'));
+   for(const entry of options)for(const id of ['wordKey','pairKey'])$(id).add(new Option(entry.ko+' · '+entry.en[0],entry.ko));
+   for(const key of ['반도체','나노','데이터','인공지능','통계','기계','배터리','소프트웨어','바이오','간호','약학','물리학','물리치료','물리교육','체육교육']){
+     const entry=dictionary.get(key);
+     if(!entry)continue;
+     const button=document.createElement('button');
+     button.type='button';button.textContent=key;button.dataset.example=key;
+     button.onclick=()=>{setWord(key);words()};$('wordExamples').append(button);
+   }
+   function setWord(value){
+     const entry=dictionary.resolve(value);
+     $('ko').value=entry?entry.ko:(/[ㄱ-힣]/u.test(value)?value:'');
+     $('en').value=entry?entry.en[0]:($('ko').value?'':value);
+   }
+   if(keyword){setWord(keyword);$('q').value=keyword}
    function words(){
      const field=$('field1').value,mode=$('scope1').value,unit=$('unit').value;
      const inputs=[$('ko').value.trim(),$('en').value.trim()];
-     for(const btn of pick('.suggest button'))btn.setAttribute('aria-pressed',String(btn.dataset.example===inputs.join('|')));
+     const koEntry=dictionary.get(inputs[0]),enEntry=dictionary.resolve(inputs[1]);
+     const entry=koEntry&&koEntry.en.some(w=>clean(w)===clean(inputs[1]))?koEntry:null;
+     $('wordKey').value=entry?entry.ko:'';
+     for(const btn of pick('#wordExamples button'))btn.setAttribute('aria-pressed',String(!!entry&&btn.dataset.example===entry.ko));
+     const english=entry||enEntry;
+     $('wordTerms').textContent=english?'영문 검색어 '+english.en.join(' · '):'입력한 영문 표기를 검색합니다.';
+     const term=entry?entry.ko:(inputs[0]||inputs[1]);
+     $('toPair').href=dictionary.url('alignment.html',term,'pair');
+     $('toTrend').href=dictionary.url('keywords.html',term);
+
      const series=[];
      inputs.forEach((raw,c)=>{
        const word=clean(raw);
@@ -134,7 +164,7 @@
        const base=years.map(()=>0),count=years.map(()=>0);
        for(const row of annual){
          if((field!==''&&row[0]!==+field)||!scope(mode,row[1],row[2])||!row[3+c])continue;
-         const hit=L[row[3+c]].includes(word);
+         const hit=dictionary.matches(raw,labels[row[3]],labels[row[4]],c,c?(entry||enEntry):koEntry);
          for(let j=0;j<base.length;j++){
            base[j]+=row[5+j];if(hit)count[j]+=row[5+j];
          }
@@ -145,7 +175,7 @@
    }
    const update=delay(words);
    ['ko','en','field1','unit','scope1'].forEach(id=>$(id).oninput=update);
-   for(const b of pick('.suggest button'))b.onclick=()=>{[$('ko').value,$('en').value]=b.dataset.example.split('|');words()};
+   $('wordKey').onchange=()=>{setWord($('wordKey').value);words()};
    for(const y of years.slice(1).reverse())$('py').add(new Option(y,y));
 
    let page,matches;const size=10;
@@ -172,10 +202,20 @@
    function pairs(){
      const field=$('field2').value,year=+$('py').value,kind=$('kind').value,mode=$('scope2').value,q=clean($('q').value);
      page=0;
+     const entry=dictionary.resolve($('q').value);
+     $('pairKey').value=entry?entry.ko:'';
+     $('pairTerms').replaceChildren();
+     if(entry){
+       const link=document.createElement('a');
+       link.href=dictionary.url('alignment.html',entry.ko,'word');link.textContent='연도별 학과명 키워드 빈도';
+       $('pairTerms').append(entry.ko+' · '+entry.en.join(' · ')+' | ',link);
+     }
      const allYears=steps.filter(r=>{
        if((field!==''&&+field!==r[2])||!scope(mode,r[20],r[21]))return false;
        const code=r[3].startsWith('code');
        if(kind==='names'?code:kind==='codes'?(!code&&!(r[3]==='en'&&r[12]&&r[13]&&r[12]!==r[13])):kind!=='all'&&r[3]!==kind)return false;
+       if(entry)return [[8,9],[10,11]].some(([k,e])=>
+         dictionary.matches(q,labels[r[k]],labels[r[e]],0,entry)||dictionary.matches(q,labels[r[k]],labels[r[e]],1,entry));
        return !q||r.slice(5,12).some(k=>L[k].includes(q));
      });
      matches=year?allYears.filter(r=>r[1]===year):allYears;
@@ -189,6 +229,7 @@
    }
    const ids=['q','kind','py','field2','scope2'],search=delay(pairs);
    ids.forEach(id=>$(id).oninput=search);
+   $('pairKey').onchange=()=>{$('q').value=$('pairKey').value;pairs()};
    $('reset').onclick=()=>{$('q').value='';ids.slice(1).forEach(id=>$(id).selectedIndex=0);pairs()};
    function turn(dir){page+=dir;render();$('count').tabIndex=-1;$('count').focus();$('count').scrollIntoView()}
    $('prev').onclick=()=>turn(-1);$('next').onclick=()=>turn(1);
@@ -227,5 +268,5 @@
      btn.hidden=false;btn.onclick=()=>load(status,file,init)
    }
  }
- load('nameState','alignment-names.json',names);
+ show(current,false);
 })();

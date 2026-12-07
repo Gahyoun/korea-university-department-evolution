@@ -9,6 +9,10 @@
 <link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/viewer.css">
 <script src="assets/site.js" defer></script>
+<style>
+#lookupPanel{line-height:1.75;margin:12px 0;overflow-wrap:anywhere}#lookupPanel a{text-decoration:underline;text-underline-offset:.2em}
+#svg .ylabel[role="button"]{cursor:pointer}#svg .ylabel:focus{outline:2px solid currentColor}
+</style>
 </head>
 <body>
 <div id="krds-skip-link"><a href="#contents">본문 바로가기</a></div>
@@ -37,7 +41,8 @@
       <li><a class="gnb-main-trigger" href="namesplit.html">학과명 분화</a></li>
       <li><a class="gnb-main-trigger" href="keywords.html" aria-current="page">키워드 추이</a></li>
       <li><a class="gnb-main-trigger" href="faculty.html">전임교원 계보</a></li>
-      <li><a class="gnb-main-trigger" href="rename-indicators/stemm/">STEMM 학과 개명</a></li>
+      <li><a class="gnb-main-trigger" href="rename-indicators/all-fields/">학과계명 요인분석</a></li>
+      <li><a class="gnb-main-trigger" href="alignment.html">STEMM 연구자 소속</a></li>
     </ul>
   </nav>
 </header>
@@ -49,6 +54,7 @@
   <p class="page-lead">2014–2026년 학과명에 등장한 키워드의 빈도를 연도별로 비교합니다.</p>
   <div class="filter-panel" role="group" aria-label="분석 필터">
     <div class="filter-field"><label for="broad">대계열</label><select id="broad"></select></div>
+    <div class="filter-field"><label for="trendKey">키워드 선택</label><select id="trendKey"><option value="">전체 키워드</option></select></div>
     <div class="filter-field"><span id="mode-label">집계 기준</span>
       <div class="seg" id="mode" role="group" aria-labelledby="mode-label">
         <button type="button" data-m="new" class="on" aria-pressed="true">신설 학과</button>
@@ -62,6 +68,7 @@
       </div>
     </div>
   </div>
+  <p id="lookupPanel" hidden><strong id="keywordAliases"></strong> · <a id="lookupWords" href="alignment.html#word">이공·의약 학과명 빈도</a> · <a id="lookupPairs" href="alignment.html#pair">한영 명칭 변화</a></p>
   <section class="chart-panel" aria-label="연도별 키워드 빈도">
     <div class="chart-toolbar">
       <div class="legend" aria-label="범례">
@@ -97,6 +104,7 @@
   </div>
 </footer>
 <div id="tip" role="tooltip"></div>
+<script src="assets/department-keywords.js"></script>
 <script src="assets/plot.js"></script>
 <script>
 /*__DATA__*/
@@ -108,12 +116,38 @@ function init(){
   const sb=$("broad");
   PAYLOAD.broads.forEach(b=>{const o=document.createElement("option");o.value=b;
     o.textContent=b==="ALL"?"전체":b; sb.appendChild(o);});
-  sb.onchange=()=>{broad=sb.value; hotKw=null; draw();};
+  const keys=Object.keys(PAYLOAD.examples).sort((a,b)=>a.localeCompare(b,"ko"));
+  keys.forEach(key=>$("trendKey").add(new Option(key,key)));
+  const query=new URLSearchParams(location.search).get("keyword")||"";
+  const mapped=window.DepartmentKeywords.resolve(query);
+  hotKw=keys.includes(query)?query:(mapped&&keys.includes(mapped.ko)?mapped.ko:null);
+  if(hotKw){mode="act";setseg("mode",$("mode").querySelector('[data-m="act"]'));}
+  $("trendKey").onchange=()=>selectKeyword($("trendKey").value);
+  sb.onchange=()=>{broad=sb.value;draw();};
   $("mode").querySelectorAll("button").forEach(btn=>btn.onclick=()=>{
-    mode=btn.dataset.m; hotKw=null; setseg("mode",btn); draw();});
+    mode=btn.dataset.m; setseg("mode",btn); draw();});
   $("sort").querySelectorAll("button").forEach(btn=>btn.onclick=()=>{
     sortBy=btn.dataset.s; setseg("sort",btn); draw();});
-  draw();
+  selectKeyword(hotKw);
+}
+function selectKeyword(term, scroll=true){
+  hotKw=term||null;
+  $("trendKey").value=hotKw||"";
+  $("lookupPanel").hidden=!hotKw;
+  if(hotKw){
+    const dictionary=window.DepartmentKeywords;
+    const entry=dictionary.get(hotKw);
+    $("keywordAliases").textContent=hotKw+(entry?" · "+entry.en.join(" · "):"");
+    $("lookupWords").href=dictionary.url("alignment.html",hotKw,"word");
+    $("lookupPairs").href=dictionary.url("alignment.html",hotKw,"pair");
+  }
+  $("tip").style.display="none";
+  draw(false);
+  buildSide();
+  if(scroll&&hotKw){
+    const label=[...$("svg").querySelectorAll(".ylabel")].find(node=>node.dataset.keyword===hotKw);
+    if(label)$("grid").scrollTop=Math.max(0,Number(label.getAttribute("y"))-$("grid").clientHeight/2);
+  }
 }
 function setseg(id,btn){
   $(id).querySelectorAll("button").forEach(button=>{
@@ -133,7 +167,7 @@ function draw(updateRankings=true){
   let entries=Object.entries(d);
   if(sortBy==="total") entries.sort((a,b)=>total(b[1])-total(a[1]));
   else entries.sort((a,b)=>(late(b[1])-early(b[1]))-(late(a[1])-early(a[1])));
-  const selected=entries.find(([keyword])=>keyword===hotKw);
+  const selected=hotKw?(entries.find(([keyword])=>keyword===hotKw)||[hotKw,YEARS.map(()=>0)]):null;
   entries=entries.slice(0,42);
   if(selected && !entries.includes(selected)) entries.push(selected);
   const maxc=Math.max(1,...entries.flatMap(e=>e[1]));
@@ -149,11 +183,16 @@ function draw(updateRankings=true){
   entries.forEach(([kw,arr],ri)=>{
     const y=TOP+ri*ROWH+ROWH/2;
     const lab=el("text",{class:"ylabel"+(kw===hotKw?" hot":""),x:X0-10,y,"text-anchor":"end","dominant-baseline":"middle"});
-    lab.textContent=kw; lab.dataset.keyword=kw; svg.appendChild(lab);
+    lab.textContent=kw;lab.dataset.keyword=kw;lab.setAttribute("role","button");lab.setAttribute("tabindex","0");
+    lab.setAttribute("aria-pressed",String(kw===hotKw));
+    lab.onclick=()=>selectKeyword(kw,false);
+    lab.onkeydown=e=>{if(["Enter"," "].includes(e.key)){e.preventDefault();selectKeyword(kw,false);
+      [...svg.querySelectorAll(".ylabel")].find(node=>node.dataset.keyword===kw)?.focus();}};
+    svg.appendChild(lab);
     YEARS.forEach((yr,i)=>{const v=arr[i]; if(!v)return; const cx=X0+i*COLW+COLW/2;
       const c=el("circle",{cx,cy:y,r:R(v),fill:trendColor(arr),"fill-opacity":0.82});
       c.addEventListener("mouseenter",e=>tip(e,kw,yr,v,arr));
-      c.addEventListener("click",e=>tip(e,kw,yr,v,arr));
+      c.addEventListener("click",e=>{selectKeyword(kw,false);tip(e,kw,yr,v,arr)});
       c.addEventListener("mousemove",mv); c.addEventListener("mouseleave",()=>$("tip").style.display="none");
       svg.appendChild(c);});
   });
@@ -170,17 +209,8 @@ function buildSide(){
     button.dataset.keyword=kw;
     button.setAttribute("aria-pressed",String(kw===hotKw));
     button.innerHTML=`<span class="kw">${kw}</span><span class="delta ${delta>=0?'up':'down'}">${delta>=0?'+':''}${delta.toFixed(1)}</span>`;
-    button.onclick=()=>{
-      hotKw=hotKw===kw?null:kw;
-      draw(false);
-      $("side").querySelectorAll(".rk").forEach(row=>{
-        row.setAttribute("aria-pressed",String(row.dataset.keyword===hotKw));
-      });
-      if(hotKw){
-        const label=[...$("svg").querySelectorAll(".ylabel")].find(node=>node.dataset.keyword===hotKw);
-        if(label) $("grid").scrollTop=Math.max(0,Number(label.getAttribute("y"))-$("grid").clientHeight/2);
-      }
-    };
+    button.onclick=()=>{selectKeyword(hotKw===kw?null:kw);
+      [...$("side").querySelectorAll(".rk")].find(node=>node.dataset.keyword===kw)?.focus({preventScroll:true});};
     return button;
   };
   const ru=$("rising"); ru.innerHTML=""; up.forEach(x=>ru.appendChild(row(x[0],x[1])));

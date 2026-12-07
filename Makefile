@@ -21,7 +21,7 @@ viz: data        ## 3) 뷰어 데이터 산출 (alluvial / namesplit / keywords)
 	$(PY) build/build_keywords.py
 	mkdir -p out/assets
 	cp -R assets/. out/assets/
-	cp index.html out/
+	cp index.html alignment.html alignment.css alignment.js alignment-names.json alignment-mobility.json out/
 	cp -R rename-indicators out/
 	$(PY) build/build_english.py out $(if $(ENGLISH_DB),--db "$(ENGLISH_DB)")
 
