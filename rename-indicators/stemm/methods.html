@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>집계 방법과 민감도 분석 | 대학 학과 변천사</title><link rel="stylesheet" href="../../assets/krds/primitives.css"><link rel="stylesheet" href="../../assets/krds/semantic.css"><link rel="stylesheet" href="../../assets/site.css"><link rel="stylesheet" href="style.css"></head>
+<body><a class="skip" href="#main">본문 바로가기</a><header><nav class="frame" aria-label="주요 메뉴"><b>대학 학과 변천사</b><a href="../../">개요</a><a href="../">전 계열 공시지표</a><a href="./">STEMM 분석</a><a href="./#explorer">학교·계열별 결과</a></nav></header>
+<main id="main"><p class="eyebrow">대학알리미 학부 편제와 공시지표 · 2014–2026</p><h1>STEMM 학과에서 충원·취업과 개명은 어떻게 연결되는가</h1>
+<p>2014~2025년 국내 STEMM 학부 계보에서 다음 해까지 일대일로 이어진 <strong>42,961학과·연도 중 2,063건(4.80%)</strong>에서 이름이 바뀌었다. 낮은 충원율은 개명 자체와 함께 나타났고, 개명한 학과 안에서도 더 큰 이름 변화와 연관됐다. 추정 계보를 제외하면 후자의 불확실성 구간이 0을 포함한다. 취업률은 차년 개명 여부와 약한 음의 상관을 보였으나 개명한 학과에서 명칭 변화의 크기와 뚜렷한 단조 관계를 보이지 않았다.</p>
+<p><img alt="전국 STEMM 개명과 이름 변화" src="association_summary.png"/></p>
+<h2>학과·연도 수준의 결과</h2>
+<div aria-label="분석 결과표" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>지표</th>
+<th>결과</th>
+<th style="text-align: right;">학과·연도</th>
+<th style="text-align: right;">개명 수</th>
+<th style="text-align: right;">Pearson r</th>
+<th style="text-align: right;">Spearman ρ [95% 대학 잭나이프 구간]</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>신입생 충원율</td>
+<td>개명 여부</td>
+<td style="text-align: right;">31,519</td>
+<td style="text-align: right;">1,504</td>
+<td style="text-align: right;">−0.055</td>
+<td style="text-align: right;">−0.072 [−0.093, −0.050]</td>
+</tr>
+<tr>
+<td>신입생 충원율</td>
+<td>전체 이름 변화량</td>
+<td style="text-align: right;">31,519</td>
+<td style="text-align: right;">1,504</td>
+<td style="text-align: right;">−0.058</td>
+<td style="text-align: right;">−0.079 [−0.102, −0.056]</td>
+</tr>
+<tr>
+<td>신입생 충원율</td>
+<td>개명한 학과의 이름 변화량</td>
+<td style="text-align: right;">1,504</td>
+<td style="text-align: right;">1,504</td>
+<td style="text-align: right;">−0.162</td>
+<td style="text-align: right;">−0.173 [−0.249, −0.096]</td>
+</tr>
+<tr>
+<td>취업률</td>
+<td>개명 여부</td>
+<td style="text-align: right;">23,802</td>
+<td style="text-align: right;">1,140</td>
+<td style="text-align: right;">−0.027</td>
+<td style="text-align: right;">−0.034 [−0.052, −0.016]</td>
+</tr>
+<tr>
+<td>취업률</td>
+<td>전체 이름 변화량</td>
+<td style="text-align: right;">23,802</td>
+<td style="text-align: right;">1,140</td>
+<td style="text-align: right;">−0.017</td>
+<td style="text-align: right;">−0.018 [−0.032, −0.004]</td>
+</tr>
+<tr>
+<td>취업률</td>
+<td>개명한 학과의 이름 변화량</td>
+<td style="text-align: right;">1,140</td>
+<td style="text-align: right;">1,140</td>
+<td style="text-align: right;">−0.019</td>
+<td style="text-align: right;">+0.011 [−0.055, +0.077]</td>
+</tr>
+<tr>
+<td>개명 전 공시된 취업률</td>
+<td>개명 여부</td>
+<td style="text-align: right;">24,206</td>
+<td style="text-align: right;">1,082</td>
+<td style="text-align: right;">−0.025</td>
+<td style="text-align: right;">−0.034 [−0.052, −0.015]</td>
+</tr>
+<tr>
+<td>개명 전 공시된 취업률</td>
+<td>전체 이름 변화량</td>
+<td style="text-align: right;">24,206</td>
+<td style="text-align: right;">1,082</td>
+<td style="text-align: right;">−0.012</td>
+<td style="text-align: right;">−0.016 [−0.030, −0.002]</td>
+</tr>
+<tr>
+<td>개명 전 공시된 취업률</td>
+<td>개명한 학과의 이름 변화량</td>
+<td style="text-align: right;">1,082</td>
+<td style="text-align: right;">1,082</td>
+<td style="text-align: right;">+0.011</td>
+<td style="text-align: right;">+0.021 [−0.051, +0.093]</td>
+</tr>
+</tbody>
+</table></div>
+<p>개명은 0/1이다. 전체 이름 변화량은 학과명이 그대로인 해에도 0을 부여하고, 세 번째 결과는 이름이 달라진 사례만 남긴다. 전체 개명 2,063건 중 조직 단위나 표기만 달라진 사례는 1,112건, 학문 명칭의 핵심이 바뀐 사례는 951건이다. 한글 명칭 정규화 뒤 ko-sroberta-multitask 임베딩을 사용했다. 두 핵심명 코사인 거리의 절반이 0~1의 의미거리다. 논문 초록이나 인용망으로 측정하는 연구 내용의 변화와는 구별된다.</p>
+<h2>계보 연결 방식에 따라 결론이 얼마나 달라지는가</h2>
+<p>충원율을 연결한 1,504개 개명 중 엄격 연결은 791개다. 그중 어휘의 핵심이 달라진 건 17개다. 유사 명칭을 이용한 추정 연결은 713개로, 그중 703개에서 핵심이 달라졌다. 엄격 연결은 확인 가능한 사건의 구성을 바꾸기 때문에 두 추정치 차이는 연결 오류만의 크기로 해석할 수 없다.</p>
+<div aria-label="분석 결과표" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>충원율과 개명한 사례의 변화량</th>
+<th style="text-align: right;">개명 수</th>
+<th style="text-align: right;">ρ [95% 구간]</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>전체 계보</td>
+<td style="text-align: right;">1,504</td>
+<td style="text-align: right;">−0.173 [−0.249, −0.096]</td>
+</tr>
+<tr>
+<td>추정 연결 제외</td>
+<td style="text-align: right;">791</td>
+<td style="text-align: right;">−0.049 [−0.142, +0.045]</td>
+</tr>
+<tr>
+<td>형식만 바꾼 사례 제외</td>
+<td style="text-align: right;">720</td>
+<td style="text-align: right;">−0.077 [−0.146, −0.007]</td>
+</tr>
+<tr>
+<td>핵심 이름의 문자 편집거리</td>
+<td style="text-align: right;">1,504</td>
+<td style="text-align: right;">−0.170 [−0.247, −0.091]</td>
+</tr>
+<tr>
+<td>원래 표기의 문자 편집거리</td>
+<td style="text-align: right;">1,504</td>
+<td style="text-align: right;">−0.046 [−0.113, +0.022]</td>
+</tr>
+<tr>
+<td>모집정원 10명 이상</td>
+<td style="text-align: right;">1,493</td>
+<td style="text-align: right;">−0.178 [−0.254, −0.099]</td>
+</tr>
+<tr>
+<td>충원율이 100%를 초과한 학과·연도 제외</td>
+<td style="text-align: right;">1,486</td>
+<td style="text-align: right;">−0.173 [−0.250, −0.093]</td>
+</tr>
+<tr>
+<td>100% 초과 충원율을 100%로 상한 처리</td>
+<td style="text-align: right;">1,504</td>
+<td style="text-align: right;">−0.173 [−0.250, −0.094]</td>
+</tr>
+</tbody>
+</table></div>
+<h2>여러 해를 합친 학과별 개명 빈도</h2>
+<p>유효한 지표와 결과가 3년 이상 함께 있는 학과 계보마다 개명 건수 ÷ 관측 연수를 계산했다. 변화량은 모든 관측연도를 포함한 평균과 개명연도만의 평균을 따로 구했다. 후자는 같은 계보의 3년 이상 지표 평균을 사용하고 적어도 한 번 개명한 계보에서만 계산한다. 지역·규모·세부분야 안에서 계산할 때 분모도 해당 집단에서 관측된 연도다.</p>
+<div aria-label="분석 결과표" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>지표</th>
+<th style="text-align: right;">개명 빈도 n / ρ</th>
+<th style="text-align: right;">모든 해 이름 변화 n / ρ</th>
+<th style="text-align: right;">개명한 해 이름 변화 n / ρ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>신입생 충원율</td>
+<td style="text-align: right;">3,571 / −0.177 [−0.233, −0.121]</td>
+<td style="text-align: right;">3,571 / −0.150 [−0.200, −0.100]</td>
+<td style="text-align: right;">1,054 / −0.082 [−0.171, +0.007]</td>
+</tr>
+<tr>
+<td>취업률</td>
+<td style="text-align: right;">2,904 / −0.095 [−0.142, −0.048]</td>
+<td style="text-align: right;">2,904 / −0.048 [−0.083, −0.014]</td>
+<td style="text-align: right;">782 / +0.019 [−0.066, +0.104]</td>
+</tr>
+<tr>
+<td>개명 전 공시된 취업률</td>
+<td style="text-align: right;">2,840 / −0.101 [−0.149, −0.054]</td>
+<td style="text-align: right;">2,840 / −0.053 [−0.088, −0.018]</td>
+<td style="text-align: right;">798 / +0.038 [−0.044, +0.119]</td>
+</tr>
+</tbody>
+</table></div>
+<h2>공시 시점을 맞춘 동시모형</h2>
+<p>아래 값은 개명 전 해 말까지 이미 공시된 양수 취업률과 당해 충원율을 동시에 넣고, 대학과 연도별 공통 차이를 제거한 모형에서 각 지표 10%p 차이와 연관된 차년 결과의 차이다. 개명 여부는 개명확률 %p, 이름 변화량은 0~100으로 환산한 점수 단위다. 계수는 포화된 충원율, 학교별 개편 의결 시점, 학생 구성과 계보 연결 방식에 영향을 받는 기술적 연관이다.</p>
+<div aria-label="분석 결과표" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>결과</th>
+<th>연결</th>
+<th style="text-align: right;">학과·연도</th>
+<th style="text-align: right;">충원율 +10%p당 변화 [구간]</th>
+<th style="text-align: right;">취업률 +10%p당 변화 [구간]</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>개명 여부</td>
+<td>전체</td>
+<td style="text-align: right;">18,972</td>
+<td style="text-align: right;">−0.22 [−0.58, +0.14]</td>
+<td style="text-align: right;">−0.26 [−0.49, −0.03]</td>
+</tr>
+<tr>
+<td>개명 여부</td>
+<td>엄격</td>
+<td style="text-align: right;">18,590</td>
+<td style="text-align: right;">−0.03 [−0.10, +0.05]</td>
+<td style="text-align: right;">−0.07 [−0.22, +0.08]</td>
+</tr>
+<tr>
+<td>전체 이름 변화량</td>
+<td>전체</td>
+<td style="text-align: right;">18,972</td>
+<td style="text-align: right;">−0.03 [−0.07, +0.02]</td>
+<td style="text-align: right;">−0.03 [−0.06, −0.01]</td>
+</tr>
+<tr>
+<td>전체 이름 변화량</td>
+<td>엄격</td>
+<td style="text-align: right;">18,590</td>
+<td style="text-align: right;">−0.00 [−0.00, +0.00]</td>
+<td style="text-align: right;">−0.00 [−0.00, +0.00]</td>
+</tr>
+<tr>
+<td>개명한 학과의 이름 변화량</td>
+<td>전체</td>
+<td style="text-align: right;">820</td>
+<td style="text-align: right;">−0.98 [−1.67, −0.29]</td>
+<td style="text-align: right;">−0.51 [−0.91, −0.11]</td>
+</tr>
+<tr>
+<td>개명한 학과의 이름 변화량</td>
+<td>엄격</td>
+<td style="text-align: right;">438</td>
+<td style="text-align: right;">+0.02 [−0.03, +0.08]</td>
+<td style="text-align: right;">−0.04 [−0.11, +0.03]</td>
+</tr>
+</tbody>
+</table></div>
+<p>개명 여부에 대한 충원율 계수는 극단값에 민감했다. 초과충원을 그대로 둔 계수는 −0.22%p였으나 100% 초과를 제외하면 −1.57%p [−2.71, −0.43], 105% 초과를 제외하면 −1.56%p, 모든 초과값을 100%로 제한하면 −1.55%p였다. 개명한 학과만의 거리 계수는 기본 −0.98점, 100% 상한 −1.10점으로 변화가 더 작았다.</p>
+<h2>모집단·분모·공개 기준</h2>
+<ul>
+<li>전국 STEMM 명부의 2014~2026년 50,406개 학과·연도 노드 중 다음 해 일대일 유지·개명 여부를 확인한 사례를 사용했다. 2026년은 다음 해 결과를 아직 알 수 없는 관측 경계다. 학과 통폐합·분리, 지역·단과대 변경만의 사건 및 새 학과를 독립적인 개명으로 세지 않았다. 이 계보에서 추적할 수 있는 대학 유형은 대학교·산업대학·교육대학이다. 해당 모집단에 속하지 않는 전문대의 개명은 여기서 추정할 수 없다.</li>
+<li>학부로 묶인 전공 중 STEMM 공시코드의 실제 인원을 합친다. 취업률은 관측된 해당 코드 중 취업대상자가 있으면서 취업자가 0명인 코드가 하나라도 있으면 학과·연도 전체를 제외한다. 분모 미상·0은 결측으로 남긴다. 분모가 적합한 23,967학과·연도 중 모든 코드가 0인 149개, 양수와 0이 혼합된 16개가 빠져 23,802개다. 0코드만 분자·분모에서 제거한 별도 민감도는 23,818개다. 최근 공개값이 0인 경우 더 오래된 양수 값을 대신 쓰지 않았다. 충원의 양수 모집정원에서 0%는 실제 모집 실패를 포함할 수 있어 기본 분석에 보존했다.</li>
+<li>학교 규모는 같은 연도 대학 계보에 속한 학교코드들의 정원내 모집인원 합으로 1~999명, 1,000~2,999명, 3,000명 이상을 나눴다. 학과 규모는 모집인원 0명, 1~29명, 30~59명, 60명 이상이다. 모집단위·분모 불명은 별도다. 각 분석은 학과·연도 또는 계보를 동일 가중한다.</li>
+<li>전국·지역·계열 분석은 대학 하나씩을 제외하면서 동률을 포함한 순위를 다시 계산해 양측 95% 구간을 구했다. 학교 내부는 해당 학교의 여러 학과 계보를 재표집 단위로 삼았다. 그룹별 검정은 지표·결과·분석 단위·그룹 종류 안에서 Benjamini–Hochberg 보정을 적용했다. 학교 전체의 개명률과 학교 평균 지표 사이의 관계와 학교 내부 분석은 단위가 다르다.</li>
+<li>공개 표는 분석기준을 충족하고 50개 관측 이상, 10개 학과 계보 이상, 10개 이상의 클러스터, 개명 클러스터 5개 이상인 집단만 제공한다. 개명 여부 및 전체 강도에서는 개명과 유지 각각 최소 10개다. 개명 사건만의 분석에도 최소 5개의 서로 다른 거리값이 필요하다. 공개 기준에 못 미친 학교·세부분야는 availability에서 표시한다. 표의 미제시는 0 상관을 의미하지 않는다.</li>
+</ul>
+<p><a href="annual.csv">학과·연도 전체 집계</a> · <a href="lineage.csv">계보별 다년 집계</a> · <a href="group_counts.csv">그룹별 추정 가능성</a> · <a href="models.csv">동시모형</a> · <a href="sensitivity.csv">민감도</a></p>
+<p><a href="availability.csv">전체 학교 및 분야별 공개 가능 여부</a></p>
+<h2>후속 학과의 공식 ‘변경’ 신고로 다시 검산</h2>
+<p>추정 연결 943건 가운데 후속 학과의 모든 구성 코드가 다음 해 공시 편제에 ‘변경’으로 표시된 667건만 추가로 인정했다. 엄격한 연결과 합치면 개명 1,787건이고 핵심 어휘가 달라진 사례는 680건이다. 이 중간 기준에서도 충원율과 개명 여부의 상관은 −0.064 [−0.084, −0.043], 실제 개명 1,298건 안에서 의미 변화량과의 상관은 −0.182 [−0.259, −0.104]였다. 같은 조건에서 양수 취업률과 개명 시 변화량의 상관은 +0.006 [−0.061, +0.073]이었다.</p>
+<p>‘변경’ 신고는 후속 학과에 행정 처리가 있었음을 알려준다. 어떤 학과가 전신이었는지는 별도의 정보다. 핵심 개명 23건만 남는 엄격 연결과 함께 읽어야 학과 계보가 결과에 미치는 영향을 볼 수 있다. <a href="admin_counts.csv">연결 기준별 분모</a> · <a href="admin_correlations.csv">연결 기준별 추정치</a></p>
+<p><a href="examples.csv">NLP 거리 예시</a> · <a href="name_distance_validation.png">모델 검증 그림</a></p></main>
+</body></html>
