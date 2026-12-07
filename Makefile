@@ -22,6 +22,7 @@ viz: data        ## 3) 뷰어 데이터 산출 (alluvial / namesplit / keywords)
 	mkdir -p out/assets
 	cp -R assets/. out/assets/
 	cp index.html out/
+	cp -R rename-indicators out/
 	$(PY) build/build_english.py out $(if $(ENGLISH_DB),--db "$(ENGLISH_DB)")
 
 manifest:        ## 4) 빌드 매니페스트 (버전/지문)

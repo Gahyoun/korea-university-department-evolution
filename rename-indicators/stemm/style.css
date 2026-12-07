@@ -1,28 +1,19 @@
-*{box-sizing:border-box}
-html{font-size:62.5%}
-body{margin:0;font:1.7rem/1.72 "Pretendard GOV",system-ui,sans-serif;color:var(--krds-light-color-text-basic,#243744);background:#fff;word-break:keep-all}
-a{color:#135486;text-underline-offset:.2em}
-:focus-visible{outline:3px solid #136ac0;outline-offset:3px}
-.skip:not(:focus){position:absolute;left:-9999px}
-header{border-bottom:1px solid #cdd7df}
-.frame,main{max-width:100rem;width:calc(100% - 4rem);margin:auto}
-header .frame{display:flex;align-items:center;gap:2rem;flex-wrap:wrap;padding:1.25rem 0}
-header a{font-size:1.55rem}header b{color:#163649}
-main{padding:3rem 0 6rem}
-h1,h2,h3{line-height:1.35;letter-spacing:-.04em;color:#183648}
+.analysis-shortcuts{display:flex;flex-wrap:wrap;gap:var(--krds-number-8);font-size:var(--krds-typo-body-small)}
+main{max-width:100rem;width:calc(100% - 4rem);margin:auto;font-size:1.7rem;line-height:1.72;padding:3rem 0 6rem}
+h1,h2,h3{line-height:1.35;letter-spacing:-.04em;color:var(--gk-text-bolder)}
 h1{font-size:clamp(2.9rem,4vw,4.3rem);margin:.7rem 0 1.5rem}
 h2{margin:3.8rem 0 1.1rem;font-size:2.5rem}
 h3{margin:2.4rem 0 1rem;font-size:2rem}
 p{margin:1rem 0 1.6rem}
-.eyebrow,figcaption,.note{font-size:1.5rem;color:#435968}
+.eyebrow,figcaption,.note{font-size:1.5rem;color:var(--gk-text-subtle)}
 figure{margin:2.4rem 0}figure img{width:100%;height:auto;display:block}img{max-width:100%}
-.table-wrap{overflow:auto;border-top:2px solid #506a7a}
-table{border-collapse:collapse;width:100%;font-size:1.55rem;font-variant-numeric:tabular-nums}thead{background:#eef3f7}
-th,td{text-align:left;border-bottom:1px solid #d5dde3;padding:.75rem 1rem} tbody th{font-weight:600}
-.filters{display:grid;grid-template-columns:repeat(3,minmax(13rem,1fr));gap:1.2rem;padding:1.6rem;background:#eef3f7;border:1px solid #c7d4de;border-radius:.6rem}
-label{display:flex;flex-direction:column;gap:.4rem;font-size:1.5rem;font-weight:600}
-input,select{min-width:0;width:100%;min-height:4.4rem;border:1px solid #617586;border-radius:.4rem;background:#fff;color:#173546;padding:.6rem;font:inherit}
+.table-wrap{overflow:auto;border-top:2px solid var(--gk-border-secondary)}
+table{border-collapse:collapse;width:100%;font-size:1.55rem;font-variant-numeric:tabular-nums}thead{background:var(--gk-surface-raised)}
+th,td{text-align:left;border-bottom:1px solid var(--gk-divider);padding:.75rem 1rem} tbody th{font-weight:600}
+.filters{display:grid;grid-template-columns:repeat(3,minmax(13rem,1fr));gap:1.2rem;padding:1.6rem;background:var(--gk-surface-raised);border:1px solid var(--gk-border-light);border-radius:.6rem}
+#explorer label{display:flex;flex-direction:column;gap:.4rem;font-size:1.5rem;font-weight:600}
+#explorer input,#explorer select{min-width:0;width:100%;min-height:4.4rem;border:1px solid var(--gk-border-input);border-radius:.4rem;background:var(--gk-surface);color:var(--gk-text);padding:.6rem;font:inherit}
 #explorer .table-wrap{max-height:55rem}#explorer thead{position:sticky;top:0}
-summary{cursor:pointer;font-weight:650}details{border-bottom:1px solid #cbd7df;padding:1.4rem 0}
-@media(max-width:680px){.frame,main{width:calc(100% - 2.8rem)}.filters{grid-template-columns:1fr 1fr;padding:1rem}.table-wrap table{min-width:53rem}th,td{padding:.6rem .7rem}}
+summary{cursor:pointer;font-weight:650}details{border-bottom:1px solid var(--gk-divider);padding:1.4rem 0}
+@media(max-width:680px){main{width:calc(100% - 2.8rem)}.filters{grid-template-columns:1fr 1fr;padding:1rem}.table-wrap table{min-width:53rem}th,td{padding:.6rem .7rem}}
 @media(max-width:360px){.filters{grid-template-columns:1fr}}

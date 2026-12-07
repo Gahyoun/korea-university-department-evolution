@@ -111,4 +111,3 @@ th:first-child {width:8rem;text-align:left}
 }
 .pair-timeline {padding:.2rem 1.6rem;margin-bottom:1.2rem;font-size:1.6rem}
 .pair-timeline[open] {padding-bottom:1.6rem}
-@media(min-width:768px) and (max-width:840px){.gnb-menu{column-gap:var(--krds-number-7)}}
